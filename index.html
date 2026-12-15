@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DM 手動翻頁展示</title>
+
+<title>DM 雙頁展示</title>
 
 <style>
 html, body {
@@ -13,6 +14,7 @@ html, body {
   height: 100%;
   background: #000;
   overflow: hidden;
+  touch-action: manipulation;
 }
 
 body {
@@ -31,8 +33,9 @@ body {
 .hint {
   position: absolute;
   bottom: 15px;
-  color: white;
+  color: #fff;
   font-size: 18px;
+  text-align: center;
   opacity: 0.7;
   pointer-events: none;
 }
@@ -41,9 +44,11 @@ body {
 
 <body>
 
-<img id="dm"
-     src="DM%20牛%20官網.png"
-     alt="牛肉 DM">
+<img
+  id="dm"
+  src="DM%20牛%20官網.png"
+  alt="牛肉 DM"
+>
 
 <div class="hint" id="hint">
   點一下畫面切換下一頁
@@ -57,12 +62,11 @@ const images = [
 ];
 
 let current = 0;
-let fullscreenStarted = false;
 
 document.body.addEventListener("click", async () => {
 
-  // 第一次點擊先進入全螢幕
-  if (!fullscreenStarted) {
+  // 第一次點擊：進入全螢幕
+  if (!document.fullscreenElement) {
     const el = document.documentElement;
 
     try {
@@ -71,22 +75,17 @@ document.body.addEventListener("click", async () => {
       }
     } catch (e) {}
 
-    fullscreenStarted = true;
-    document.getElementById("hint").style.display = "none";
+    // 進入全螢幕後也切換到第二頁
+    current = (current + 1) % images.length;
+    document.getElementById("dm").src = images[current];
+
     return;
   }
 
-  // 第二次開始切換圖片
+  // 後續點擊：切換下一頁
   current = (current + 1) % images.length;
-
   document.getElementById("dm").src = images[current];
-});
 
-document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement) {
-    fullscreenStarted = false;
-    document.getElementById("hint").style.display = "block";
-  }
 });
 
 </script>
