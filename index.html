@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DM 自動輪播展示</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#dm {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hint {
+  position: absolute;
+  bottom: 15px;
+  color: white;
+  font-size: 18px;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<img id="dm" src="DM%20牛%20官網.png" alt="活動海報">
+
+<div class="hint" id="hint">
+點一下畫面進入全螢幕
+</div>
+
+<script>
+const images = [
+  "DM%20牛%20官網.png",
+  "DM%20豬腳丁%20醬%20(%E5%8D%B0)%20a4.png"
+];
+
+let current = 0;
+
+setInterval(() => {
+  current = (current + 1) % images.length;
+  document.getElementById("dm").src = images[current];
+}, 1000);
+
+document.body.addEventListener("click", () => {
+  const el = document.documentElement;
+
+  if (el.requestFullscreen) {
+    el.requestFullscreen();
+  }
+
+  document.getElementById("hint").style.display = "none";
+});
+
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) {
+    document.getElementById("hint").style.display = "block";
+  }
+});
+</script>
+
+</body>
+</html>
