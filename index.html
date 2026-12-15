@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0,
 maximum-scale=1.0, user-scalable=no">
@@ -26,9 +27,11 @@ html, body {
     width: 100%;
     height: 100%;
     height: 100dvh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: #000;
     overflow: hidden;
     touch-action: none;
@@ -36,10 +39,13 @@ html, body {
 
 .page {
     display: none;
+
     width: 100%;
     height: 100%;
+
     object-fit: contain;
     object-position: center;
+
     background: #000;
 }
 
@@ -60,6 +66,7 @@ html, body {
         src="DM%20牛%20官網.png"
         alt="DM 牛 官網"
         fetchpriority="high"
+        decoding="async"
     >
 
     <!-- 第 2 頁：DM 豬腳丁 醬 -->
@@ -68,17 +75,20 @@ html, body {
         class="page"
         src="DM%20豬腳丁%20醬%20(印)%20a4.png"
         alt="DM 豬腳丁 醬"
+        decoding="async"
     >
 
 </div>
 
 <script>
 
+// 取得兩張圖片
 const pages = [
     document.getElementById("page1"),
     document.getElementById("page2")
 ];
 
+// 預設第 1 頁
 let currentPage = 0;
 let startY = 0;
 
@@ -92,22 +102,28 @@ function showPage(index) {
     currentPage = index;
 
     pages.forEach((page, i) => {
+
         page.classList.toggle(
             "active",
             i === currentPage
         );
+
     });
 
 }
 
-// 手機上下滑動
+// 手機：手指上下滑動
 document.addEventListener("touchstart", function(e) {
+
+    if (e.touches.length !== 1) return;
 
     startY = e.touches[0].clientY;
 
 }, { passive: true });
 
 document.addEventListener("touchend", function(e) {
+
+    if (e.changedTouches.length !== 1) return;
 
     const endY = e.changedTouches[0].clientY;
     const distance = endY - startY;
@@ -117,39 +133,41 @@ document.addEventListener("touchend", function(e) {
 
     if (distance < 0) {
 
-        // 向上滑：返回第 1 頁
-        showPage(0);
+        // 手指向上滑：顯示第 2 頁
+        showPage(1);
 
     } else {
 
-        // 向下滑：前往第 2 頁
-        showPage(1);
+        // 手指向下滑：返回第 1 頁
+        showPage(0);
 
     }
 
 }, { passive: true });
 
-// 電腦滑鼠滾輪
+// 電腦：滑鼠滾輪
 document.addEventListener("wheel", function(e) {
 
     if (e.deltaY > 0) {
 
-        // 滾輪向下：第 2 頁
-        showPage(1);
+        // 滾輪向下：第 1 頁
+        showPage(0);
 
     } else if (e.deltaY < 0) {
 
-        // 滾輪向上：第 1 頁
-        showPage(0);
+        // 滾輪向上：第 2 頁
+        showPage(1);
 
     }
 
 }, { passive: true });
 
-// 開啟固定顯示第 1 頁
+// 網頁開啟固定顯示第 1 頁
 showPage(0);
 
 </script>
 
 </body>
 </html>
+ 
+ 
